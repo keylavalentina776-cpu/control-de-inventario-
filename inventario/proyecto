@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 
 public class proyecto {
@@ -16,10 +17,12 @@ public class proyecto {
 
         do {
 
-            System.out.println(" CONTROL DE INVENTARIO");
+            System.out.println("\n CONTROL DE INVENTARIO");
             System.out.println("1. Registrar producto");
             System.out.println("2. Mostrar productos");
-            System.out.println("3. Salir");
+            System.out.println("3. Buscar producto");
+            System.out.println("4. Modificar producto");
+            System.out.println("5. Salir");
 
             opcion = leerEntero("Seleccione una opcion: ");
 
@@ -34,6 +37,14 @@ public class proyecto {
                     break;
 
                 case 3:
+                    buscarProducto();
+                    break;
+
+                case 4:
+                    modificarProducto();
+                    break;
+
+                case 5:
                     System.out.println("Saliendo del programa...");
                     break;
 
@@ -41,7 +52,7 @@ public class proyecto {
                     System.out.println("Opcion incorrecta.");
             }
 
-        } while (opcion != 3);
+        } while (opcion != 5);
 
         teclado.close();
     }
@@ -103,6 +114,85 @@ public class proyecto {
 
             System.out.println("Cantidad disponible: "
                     + (int) inventario[i][1]);
+        }
+    }
+
+    public static void buscarProducto() {
+
+        if (totalProductos == 0) {
+
+            System.out.println("No hay productos registrados.");
+            return;
+        }
+
+        System.out.print("Ingrese el nombre del producto: ");
+        String nombre = teclado.nextLine().trim();
+
+        boolean encontrado = false;
+
+        for (int i = 0; i < totalProductos; i++) {
+
+            if (productos[i].equalsIgnoreCase(nombre)) {
+
+                System.out.println("Producto encontrado.");
+                System.out.println("Nombre: " + productos[i]);
+                System.out.println("Precio: $" + inventario[i][0]);
+                System.out.println("Cantidad: " + (int) inventario[i][1]);
+
+                encontrado = true;
+                break;
+            }
+        }
+
+        if (!encontrado) {
+
+            System.out.println("Producto no encontrado.");
+        }
+    }
+
+    public static void modificarProducto() {
+
+        if (totalProductos == 0) {
+
+            System.out.println("No hay productos registrados.");
+            return;
+        }
+
+        System.out.print("Ingrese el nombre del producto: ");
+        String nombre = teclado.nextLine().trim();
+
+        boolean encontrado = false;
+
+        for (int i = 0; i < totalProductos; i++) {
+
+            if (productos[i].equalsIgnoreCase(nombre)) {
+
+                System.out.println("Producto encontrado.");
+
+                double precio = leerDouble("Ingrese el nuevo precio: ");
+
+                int cantidad = leerEntero("Ingrese la nueva cantidad: ");
+
+                if (precio > 0 && cantidad >= 0) {
+
+                    inventario[i][0] = precio;
+                    inventario[i][1] = cantidad;
+
+                    System.out.println("Producto modificado correctamente.");
+
+                } else {
+
+                    System.out.println("Datos incorrectos.");
+                }
+
+                encontrado = true;
+                break;
+            }
+        }
+
+        if (!encontrado) {
+
+            System.out.println("Producto no encontrado.");
         }
     }
 
