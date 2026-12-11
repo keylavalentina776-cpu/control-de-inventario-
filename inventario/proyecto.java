@@ -22,7 +22,9 @@ public class proyecto {
             System.out.println("2. Mostrar productos");
             System.out.println("3. Buscar producto");
             System.out.println("4. Modificar producto");
-            System.out.println("5. Salir");
+            System.out.println("5. Eliminar producto");
+            System.out.println("6. Calcular valor del inventario");
+            System.out.println("7. Salir");
 
             opcion = leerEntero("Seleccione una opcion: ");
 
@@ -45,6 +47,14 @@ public class proyecto {
                     break;
 
                 case 5:
+                    eliminarProducto();
+                    break;
+
+                case 6:
+                    calcularInventario();
+                    break;
+
+                case 7:
                     System.out.println("Saliendo del programa...");
                     break;
 
@@ -52,7 +62,7 @@ public class proyecto {
                     System.out.println("Opcion incorrecta.");
             }
 
-        } while (opcion != 5);
+        } while (opcion != 7);
 
         teclado.close();
     }
@@ -87,7 +97,6 @@ public class proyecto {
         productos[totalProductos] = nombre;
 
         inventario[totalProductos][0] = precio;
-
         inventario[totalProductos][1] = cantidad;
 
         totalProductos++;
@@ -108,22 +117,13 @@ public class proyecto {
         for (int i = 0; i < totalProductos; i++) {
 
             System.out.println("\nProducto: " + productos[i]);
-
-            System.out.println("Precio: $"
-                    + inventario[i][0]);
-
+            System.out.println("Precio: $" + inventario[i][0]);
             System.out.println("Cantidad disponible: "
                     + (int) inventario[i][1]);
         }
     }
 
     public static void buscarProducto() {
-
-        if (totalProductos == 0) {
-
-            System.out.println("No hay productos registrados.");
-            return;
-        }
 
         System.out.print("Ingrese el nombre del producto: ");
         String nombre = teclado.nextLine().trim();
@@ -152,12 +152,6 @@ public class proyecto {
 
     public static void modificarProducto() {
 
-        if (totalProductos == 0) {
-
-            System.out.println("No hay productos registrados.");
-            return;
-        }
-
         System.out.print("Ingrese el nombre del producto: ");
         String nombre = teclado.nextLine().trim();
 
@@ -167,10 +161,7 @@ public class proyecto {
 
             if (productos[i].equalsIgnoreCase(nombre)) {
 
-                System.out.println("Producto encontrado.");
-
                 double precio = leerDouble("Ingrese el nuevo precio: ");
-
                 int cantidad = leerEntero("Ingrese la nueva cantidad: ");
 
                 if (precio > 0 && cantidad >= 0) {
@@ -194,6 +185,52 @@ public class proyecto {
 
             System.out.println("Producto no encontrado.");
         }
+    }
+
+    public static void eliminarProducto() {
+
+        System.out.print("Ingrese el nombre del producto: ");
+        String nombre = teclado.nextLine().trim();
+
+        boolean encontrado = false;
+
+        for (int i = 0; i < totalProductos; i++) {
+
+            if (productos[i].equalsIgnoreCase(nombre)) {
+
+                for (int j = i; j < totalProductos - 1; j++) {
+
+                    productos[j] = productos[j + 1];
+
+                    inventario[j][0] = inventario[j + 1][0];
+                    inventario[j][1] = inventario[j + 1][1];
+                }
+
+                totalProductos--;
+
+                System.out.println("Producto eliminado correctamente.");
+
+                encontrado = true;
+                break;
+            }
+        }
+
+        if (!encontrado) {
+
+            System.out.println("Producto no encontrado.");
+        }
+    }
+
+    public static void calcularInventario() {
+
+        double total = 0;
+
+        for (int i = 0; i < totalProductos; i++) {
+
+            total = total + (inventario[i][0] * inventario[i][1]);
+        }
+
+        System.out.println("Valor total del inventario: $" + total);
     }
 
     public static int leerEntero(String mensaje) {
